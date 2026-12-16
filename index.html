@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self';style-src 'unsafe-inline';script-src 'unsafe-inline';frame-src https://script.google.com https://*.googleusercontent.com;base-uri 'none';form-action 'none'">
+<title>BLUE WORKS</title>
+<meta name="apple-mobile-web-app-title" content="BLUE WORKS"><meta name="application-name" content="BLUE WORKS">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<style>html,body{margin:0;height:100%;background:#f1f8ff;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}#w{position:fixed;inset:0;display:grid;place-items:center}#w img{width:120px;border-radius:26px}body{padding-top:env(safe-area-inset-top);box-sizing:border-box}iframe{top:env(safe-area-inset-top);height:calc(100% - env(safe-area-inset-top))}</style>
+</head><body><div id="w"><img src="icon-192.png" alt="BLUE WORKS"></div>
+<script>
+/* BLUE WORKS の入口。患者さんの情報や合言葉は、ここには置かない */
+var APP='https://script.google.com/macros/s/AKfycbzBP1c568vpMfTnWuRmxEugiklKaKTPCm0lwoNCIWCHRvUuhMLfM3G0nrwSvpNzf8XS_g/exec';
+var PHONE=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<800;
+function get(){try{return localStorage.getItem('bwk')||''}catch(e){return''}}
+function put(k){try{k?localStorage.setItem('bwk',k):localStorage.removeItem('bwk')}catch(e){}}
+function hash(k){history.replaceState(null,'',location.pathname+(k?'#k='+k:''))}
+var m=/(?:^#|&)k=([0-9a-f]{64})/.exec(location.hash),k=m?m[1]:PHONE?get():'';
+if(PHONE&&k){put(k);hash(k)}else if(!PHONE)hash('');
+var f=document.createElement('iframe');f.title='BLUE WORKS';f.allow='camera;clipboard-write;autoplay;fullscreen';f.src=APP+'#e=1'+(k?'&k='+k:'');
+f.onload=function(){var w=document.getElementById('w');if(w)w.remove()};document.body.appendChild(f);
+/* 携帯のホーム画面用の鍵を、BLUE WORKS から受け取る／消す */
+addEventListener('message',function(e){
+  if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!e.data||!PHONE)return;
+  if(e.data.bw==='key'&&/^[0-9a-f]{64}$/.test(e.data.k)){put(e.data.k);hash(e.data.k)}
+  if(e.data.bw==='clear'){put('');hash('')}
+});
+</script></body></html>
